@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الزئبق الصامت</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #eefafa 45%, #ffffff 100%);
+      color: #0b2d4d;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero {
+      padding: 34px 24px 28px;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(23, 166, 176, 0.13), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(191, 146, 76, 0.15), transparent 26%),
+        #ffffff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f7fbfb;
+      color: #0f7885;
+      border: 1px solid rgba(15, 120, 133, 0.18);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 13vw, 68px);
+      line-height: 1.05;
+      font-weight: 900;
+      color: #08294a;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: #1597a6;
+      display: block;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: #b17d35;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .drop-wrap {
+      width: 238px;
+      height: 300px;
+      margin: 12px auto 22px;
+      position: relative;
+      filter: drop-shadow(0 18px 22px rgba(3, 53, 74, 0.18));
+    }
+
+    .drop {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(196, 244, 249, 0.95), rgba(11, 128, 161, 0.82));
+      border: 3px solid rgba(9, 65, 95, 0.18);
+      border-radius: 54% 46% 58% 42% / 64% 64% 36% 36%;
+      transform: rotate(45deg);
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .drop::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 86px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      top: 40px;
+      left: -22px;
+      transform: rotate(-20deg);
+    }
+
+    .inside-drop {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 42px;
+      color: #08324d;
+      pointer-events: none;
+    }
+
+    .city { font-size: 42px; margin-bottom: -2px; }
+    .fish { font-size: 54px; animation: swim 3.2s ease-in-out infinite; }
+
+    .water-line {
+      width: 170px;
+      height: 32px;
+      border-bottom: 4px solid rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      margin-bottom: 2px;
+    }
+
+    @keyframes swim {
+      0%, 100% { transform: translateX(-8px); }
+      50% { transform: translateX(10px); }
+    }
+
+    .hero-note {
+      background: #08294a;
+      color: #ffffff;
+      padding: 16px 18px;
+      border-radius: 24px;
+      font-size: 16px;
+      font-weight: 700;
+      border-bottom: 4px solid #c79a52;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(8, 41, 74, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-pills a {
+      white-space: nowrap;
+      text-decoration: none;
+      background: #f7fbfb;
+      color: #0f7885;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      border: 1px solid rgba(15, 120, 133, 0.15);
+    }
+
+    .section { padding: 28px 22px; position: relative; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 26px;
+      color: #08324d;
+      font-weight: 900;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .section-title .icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f7885, #19a7b7);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 3px solid #e8c178;
+      flex-shrink: 0;
+    }
+
+    .text-card, .soft-card {
+      background: #ffffff;
+      border: 1px solid rgba(8, 41, 74, 0.1);
+      box-shadow: 0 12px 28px rgba(8, 41, 74, 0.07);
+      border-radius: 24px;
+      padding: 20px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      color: #183a55;
+    }
+
+    .soft-card {
+      text-align: right;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .highlight {
+      color: #0f7885;
+      font-weight: 900;
+    }
+
+    .mini-icons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-icon {
+      background: #f7fbfb;
+      border: 1px solid rgba(15, 120, 133, 0.15);
+      border-radius: 20px;
+      padding: 14px 8px;
+      text-align: center;
+      font-weight: 800;
+      color: #08324d;
+      font-size: 14px;
+    }
+
+    .mini-icon span { display: block; font-size: 34px; margin-bottom: 5px; }
+
+    .info-list { margin-top: 18px; display: grid; gap: 10px; }
+
+    .info-item {
+      background: #f7fbfb;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: #123b59;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border-right: 5px solid #1597a6;
+      font-size: 15px;
+    }
+
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(8, 41, 74, 0.08);
+      border: 1px solid rgba(8, 41, 74, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      height: 5px;
+      background: linear-gradient(90deg, #0f7885, #e4bd72);
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .card .emoji { font-size: 46px; margin-bottom: 8px; display: block; }
+    .card h3 { font-size: 16px; color: #08294a; margin-bottom: 5px; font-weight: 900; }
+    .card p { font-size: 13px; color: #426076; font-weight: 600; line-height: 1.6; }
+
+    .health-grid, .protect-grid, .timeline, .facts-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    .wide-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(8, 41, 74, 0.08);
+      box-shadow: 0 10px 22px rgba(8, 41, 74, 0.07);
+      border-radius: 22px;
+      padding: 14px;
+    }
+
+    .wide-card .round-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      background: #f7fbfb;
+      border: 2px solid rgba(199, 154, 82, 0.6);
+      flex-shrink: 0;
+    }
+
+    .wide-card h3 { font-size: 18px; font-weight: 900; color: #08324d; }
+    .wide-card p { font-size: 14px; color: #426076; font-weight: 600; line-height: 1.6; }
+
+    .timeline-step {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 12px;
+      align-items: start;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 15px;
+      border: 1px solid rgba(15, 120, 133, 0.12);
+      box-shadow: 0 10px 22px rgba(8, 41, 74, 0.06);
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #08294a, #1597a6);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      border: 3px solid #e8c178;
+    }
+
+    .timeline-step h3 {
+      font-size: 17px;
+      color: #08324d;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .timeline-step p {
+      font-size: 14px;
+      color: #426076;
+      font-weight: 600;
+    }
+
+    .fact-box {
+      background: linear-gradient(135deg, #f8fcfc, #ffffff);
+      border: 1px solid rgba(15, 120, 133, 0.14);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 22px rgba(8, 41, 74, 0.05);
+    }
+
+    .fact-box h3 {
+      color: #0f7885;
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .fact-box p {
+      font-size: 14px;
+      color: #31536a;
+      font-weight: 650;
+    }
+
+    .accordion { margin-top: 20px; }
+
+    details {
+      background: #f8fcfc;
+      border-radius: 20px;
+      padding: 12px 16px;
+      border: 1px solid rgba(15, 120, 133, 0.14);
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0f7885;
+    }
+
+    details p, details li {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #31536a;
+      font-weight: 600;
+    }
+
+    details ul { padding-right: 18px; margin-top: 8px; }
+
+    .quiz-card {
+      background: #08294a;
+      color: white;
+      border-radius: 26px;
+      padding: 18px;
+      border-bottom: 5px solid #e8c178;
+      box-shadow: 0 14px 26px rgba(8, 41, 74, 0.2);
+    }
+
+    .quiz-card h3 {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .quiz-card p {
+      color: #d9f5f7;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-options button {
+      font-family: inherit;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border-radius: 16px;
+      padding: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .quiz-result {
+      margin-top: 10px;
+      color: #e8c178;
+      font-weight: 900;
+      min-height: 26px;
+    }
+
+    .footer {
+      margin: 24px 22px 22px;
+      background: linear-gradient(135deg, #08294a, #063b62);
+      color: white;
+      border-radius: 28px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 22px 34px rgba(8, 41, 74, 0.28), inset 0 1px 0 rgba(255,255,255,0.18);
+      border: 1px solid rgba(232, 193, 120, 0.55);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      animation: float3d 4.5s ease-in-out infinite;
+    }
+
+    .footer::before {
+      content: "🍃";
+      position: absolute;
+      left: 20px;
+      top: 14px;
+      font-size: 58px;
+      opacity: 0.18;
+      transform: translateZ(20px);
+    }
+
+    .footer::after {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background: radial-gradient(circle, rgba(232,193,120,0.18), transparent 42%);
+      animation: glowMove 5s linear infinite;
+    }
+
+    .footer h2 { font-size: 25px; font-weight: 900; margin-bottom: 6px; position: relative; z-index: 1; }
+    .footer p { color: #e8c178; font-size: 25px; font-weight: 900; position: relative; z-index: 1; }
+
+    .credits {
+      margin: 0 22px 36px;
+      padding: 22px 18px;
+      border-radius: 30px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.96), rgba(239,252,252,0.98));
+      border: 1px solid rgba(199,154,82,0.42);
+      box-shadow: 0 22px 38px rgba(8, 41, 74, 0.13), inset 0 1px 0 rgba(255,255,255,0.8);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      perspective: 900px;
+    }
+
+    .credits::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(21,151,166,0.16), transparent 65%);
+      top: -55px;
+      right: -45px;
+      animation: orbFloat 5s ease-in-out infinite;
+    }
+
+    .credits::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,193,120,0.22), transparent 65%);
+      bottom: -60px;
+      left: -50px;
+      animation: orbFloat 5.5s ease-in-out infinite reverse;
+    }
+
+    .credits-title {
+      color: #b17d35;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.2px;
+    }
+
+    .credit-name-main {
+      color: #08294a;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.5;
+      text-shadow: 0 2px 0 rgba(232,193,120,0.25);
+      position: relative;
+      z-index: 1;
+    }
+
+    .credit-role {
+      color: #0f7885;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .credit-divider {
+      width: 78px;
+      height: 4px;
+      border-radius: 999px;
+      margin: 12px auto;
+      background: linear-gradient(90deg, #0f7885, #e8c178, #0f7885);
+      position: relative;
+      z-index: 1;
+    }
+
+    .students {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .student-chip {
+      background: #ffffff;
+      border: 1px solid rgba(15,120,133,0.14);
+      border-radius: 18px;
+      padding: 12px 8px;
+      font-size: 16px;
+      color: #08324d;
+      font-weight: 900;
+      box-shadow: 0 10px 18px rgba(8, 41, 74, 0.07);
+      transform: translateZ(18px);
+    }
+
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0) rotateX(0deg); }
+      50% { transform: translateY(-5px) rotateX(2deg); }
+    }
+
+    @keyframes glowMove {
+      0% { transform: translateX(-30px) rotate(0deg); }
+      100% { transform: translateX(30px) rotate(360deg); }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate3d(0,0,0) scale(1); }
+      50% { transform: translate3d(14px,12px,20px) scale(1.08); }
+    }
+
+    .wave {
+      height: 36px;
+      background: linear-gradient(90deg, #08294a, #1597a6);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      opacity: 0.95;
+      margin-top: 10px;
+    }
+
+    .top-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: #0f7885;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .fade { opacity: 0; transform: translateY(22px); transition: 0.7s ease; }
+    .fade.show { opacity: 1; transform: translateY(0); }
+
+    @media (min-width: 700px) {
+      body { background: #eefafa; }
+      .page { margin: 24px auto; border-radius: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero fade" id="top">
+      <div class="badge">حملة توعوية بيئية</div>
+      <h1>الزئبق <span>الصامت</span></h1>
+      <p class="subtitle">قد لا تراه… لكنه يؤذيك</p>
+
+      <div class="drop-wrap" aria-label="قطرة ماء بداخلها سمكة ومدينة حديثة">
+        <div class="drop"></div>
+        <div class="inside-drop">
+          <div class="city">🏙️</div>
+          <div class="water-line"></div>
+          <div class="fish">🐟</div>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        الزئبق عنصر سام لا لون له ولا رائحة، وقد يتراكم في البيئة والكائنات الحية ثم يصل إلى الإنسان عبر الغذاء أو الماء أو التعامل غير الصحيح مع بعض المخلفات.
+      </div>
+    </section>
+
+    <nav class="nav-pills" aria-label="أقسام الصفحة">
+      <a href="#what">ما هو؟</a>
+      <a href="#cycle">كيف ينتقل؟</a>
+      <a href="#sources">أين يوجد؟</a>
+      <a href="#health">التأثيرات</a>
+      <a href="#protect">الحماية</a>
+      <a href="#safe">تصرف آمن</a>
+      <a href="#quiz">اختبار سريع</a>
+    </nav>
+
+    <section class="section fade" id="what">
+      <h2 class="section-title"><span class="icon-circle">؟</span> ما هو الزئبق؟</h2>
+      <div class="text-card">
+        مادة سامة قد تنتقل عبر البيئة أو الغذاء وتؤثر على صحة الإنسان.
+      </div>
+      <div class="info-list">
+        <div class="info-item">✓ يوجد الزئبق بأشكال مختلفة، وقد يكون في الهواء أو الماء أو التربة.</div>
+        <div class="info-item">✓ يتحول في البيئة إلى صورة أكثر خطورة عندما يدخل السلاسل الغذائية.</div>
+        <div class="info-item">✓ لا يمكن الاعتماد على اللون أو الرائحة لاكتشاف وجوده.</div>
+        <div class="info-item">✓ الخطر يزيد عند التعرض المتكرر أو عند تراكمه داخل الجسم.</div>
+      </div>
+      <div class="mini-icons">
+        <div class="mini-icon"><span>💧</span>الماء</div>
+        <div class="mini-icon"><span>🌊</span>البحر</div>
+        <div class="mini-icon"><span>🐟</span>الأسماك</div>
+      </div>
+    </section>
+
+    <section class="section fade" id="cycle">
+      <h2 class="section-title"><span class="icon-circle">🔄</span> كيف ينتقل إلينا؟</h2>
+      <div class="timeline">
+        <div class="timeline-step">
+          <div class="step-num">1</div>
+          <div><h3>مصدر ملوث</h3><p>قد ينتج من مخلفات صناعية أو أجهزة قديمة أو تخلص غير صحيح من مواد تحتوي على الزئبق.</p></div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">2</div>
+          <div><h3>انتقال في البيئة</h3><p>ينتقل عبر الهواء أو مياه الصرف أو التربة، ثم يصل إلى الأنهار والبحار.</p></div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">3</div>
+          <div><h3>تراكم في الكائنات</h3><p>قد تمتصه الكائنات الصغيرة، ثم ينتقل إلى الأسماك الأكبر عبر التغذية.</p></div>
+        </div>
+        <div class="timeline-step">
+          <div class="step-num">4</div>
+          <div><h3>وصوله للإنسان</h3><p>قد يصل إلينا عند تناول غذاء ملوث أو عند التعامل غير الآمن مع بعض المنتجات القديمة.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wave"></div>
+
+    <section class="section fade" id="sources">
+      <h2 class="section-title"><span class="icon-circle">📍</span> أين يوجد الزئبق؟</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="emoji">🐟</span>
+          <h3>بعض الأسماك الكبيرة</h3>
+          <p>قد يتراكم في أنسجتها مع مرور الوقت، خاصة الأسماك المفترسة والكبيرة.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔋</span>
+          <h3>البطاريات القديمة</h3>
+          <p>بعض الأنواع القديمة قد تحتوي على مواد خطرة وتحتاج إلى التخلص الآمن.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🏭</span>
+          <h3>المصانع</h3>
+          <p>قد ينتقل مع المخلفات أو الانبعاثات إذا لم تتم معالجتها بطريقة سليمة.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">📺</span>
+          <h3>بعض الأجهزة القديمة</h3>
+          <p>مثل بعض الموازين، المصابيح، الأجهزة الإلكترونية، ومقاييس الحرارة القديمة.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🧴</span>
+          <h3>منتجات غير موثوقة</h3>
+          <p>بعض المنتجات مجهولة المصدر قد تكون غير آمنة أو غير مطابقة للاشتراطات.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🗑️</span>
+          <h3>النفايات الإلكترونية</h3>
+          <p>رميها مع النفايات المنزلية قد يزيد خطر انتقال المواد السامة للبيئة.</p>
+        </div>
+      </div>
+
+      <div class="accordion">
+        <details open>
+          <summary>معلومة مهمة</summary>
+          <p>ليس كل جهاز أو سمكة يحتوي على كمية خطرة، لكن الوعي يساعدنا على الاختيار الصحيح والتخلص الآمن من المخلفات.</p>
+        </details>
+        <details>
+          <summary>لماذا نركز على الأسماك؟</summary>
+          <p>لأن بعض صور الزئبق قد تتراكم داخل الأسماك، وتزداد نسبتها كلما انتقلت من كائن صغير إلى كائن أكبر في السلسلة الغذائية.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <h2 class="section-title"><span class="icon-circle">🌊</span> الزئبق والبيئة البحرية</h2>
+      <div class="soft-card">
+        عندما يصل الزئبق إلى المياه، قد يدخل في دورة بيئية طويلة. تمتصه كائنات صغيرة، ثم تتغذى عليها الأسماك، ثم تنتقل الكمية المتراكمة إلى أسماك أكبر. لذلك لا تكون المشكلة في رؤية التلوث فقط، بل في تراكمه الصامت داخل السلسلة الغذائية.
+      </div>
+      <div class="facts-grid" style="margin-top:14px;">
+        <div class="fact-box">
+          <h3>التراكم الحيوي</h3>
+          <p>هو زيادة تركيز المادة داخل جسم الكائن الحي مع مرور الوقت.</p>
+        </div>
+        <div class="fact-box">
+          <h3>التضخم الحيوي</h3>
+          <p>هو زيادة تركيز المادة كلما صعدنا في السلسلة الغذائية من كائنات صغيرة إلى مفترسات أكبر.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade" id="health">
+      <h2 class="section-title"><span class="icon-circle">👤</span> كيف يؤثر على الإنسان؟</h2>
+      <div class="health-grid">
+        <div class="wide-card">
+          <div class="round-icon">🧠</div>
+          <div>
+            <h3>الدماغ</h3>
+            <p>قد يؤثر على التركيز والذاكرة والتعلم، خاصة عند التعرض المتكرر.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">🧬</div>
+          <div>
+            <h3>الجهاز العصبي</h3>
+            <p>قد يسبب ضعف الأعصاب أو التنميل أو اضطراب التوازن في الحالات العالية.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">🤰</div>
+          <div>
+            <h3>الأطفال والجنين</h3>
+            <p>الأطفال والجنين أكثر حساسية لأن الجهاز العصبي يكون في مرحلة نمو.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">🫘</div>
+          <div>
+            <h3>الكلى</h3>
+            <p>قد يضعف وظائفها عند التعرض العالي أو الطويل لبعض صور الزئبق.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">👁️</div>
+          <div>
+            <h3>الحواس</h3>
+            <p>قد يسبب اضطرابًا في الرؤية أو السمع أو الإحساس عند التعرض الشديد.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">🫁</div>
+          <div>
+            <h3>التنفس</h3>
+            <p>استنشاق بخاره في مكان مغلق قد يكون خطرًا، خصوصًا عند كسر أدوات قديمة تحتوي عليه.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <h2 class="section-title"><span class="icon-circle">⚠️</span> من الأكثر حساسية؟</h2>
+      <div class="cards">
+        <div class="card"><span class="emoji">🤰</span><h3>الحوامل</h3><p>لأن الجنين يكون في مرحلة نمو حساسة.</p></div>
+        <div class="card"><span class="emoji">👶</span><h3>الأطفال</h3><p>لأن الدماغ والجهاز العصبي لا يزالان في طور النمو.</p></div>
+        <div class="card"><span class="emoji">🧓</span><h3>كبار السن</h3><p>قد تكون أجسامهم أكثر تأثرًا بالتعرض المتكرر.</p></div>
+        <div class="card"><span class="emoji">🏭</span><h3>العاملون قرب مصادره</h3><p>يحتاجون إلى وقاية وتعليمات سلامة واضحة.</p></div>
+      </div>
+    </section>
+
+    <section class="section fade" id="protect">
+      <h2 class="section-title"><span class="icon-circle">🛡️</span> كيف نحمي أنفسنا؟</h2>
+      <div class="protect-grid">
+        <div class="wide-card">
+          <div class="round-icon">🌱</div>
+          <div>
+            <h3>المحافظة على البيئة</h3>
+            <p>عدم رمي المواد الخطرة في الماء أو التربة أو الأماكن العامة.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">♻️</div>
+          <div>
+            <h3>التخلص الصحيح من البطاريات</h3>
+            <p>وضعها في أماكن التجميع المخصصة وعدم خلطها مع النفايات المنزلية.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">📢</div>
+          <div>
+            <h3>نشر الوعي</h3>
+            <p>توعية الأسرة والمجتمع بمخاطر الزئبق ومصادره الخفية.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">📋</div>
+          <div>
+            <h3>اتباع الإرشادات الصحية</h3>
+            <p>الالتزام بتعليمات الجهات المختصة عند شراء المنتجات أو التخلص من الأجهزة.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">🛒</div>
+          <div>
+            <h3>اختيار المنتجات الآمنة</h3>
+            <p>تجنب المنتجات مجهولة المصدر أو غير الموثوقة، خاصة ما يلامس الجسم مباشرة.</p>
+          </div>
+        </div>
+        <div class="wide-card">
+          <div class="round-icon">🐟</div>
+          <div>
+            <h3>تنويع الغذاء</h3>
+            <p>تنويع مصادر البروتين واتباع الإرشادات الرسمية الخاصة باستهلاك الأسماك.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade" id="safe">
+      <h2 class="section-title"><span class="icon-circle">🧯</span> ماذا نفعل عند الاشتباه؟</h2>
+      <div class="accordion">
+        <details open>
+          <summary>إذا انكسر جهاز قديم قد يحتوي على الزئبق</summary>
+          <ul>
+            <li>إبعاد الأطفال فورًا عن المكان.</li>
+            <li>تهوية المكان جيدًا بفتح النوافذ.</li>
+            <li>عدم لمس المادة باليد مباشرة.</li>
+            <li>عدم استخدام المكنسة الكهربائية حتى لا ينتشر البخار أو الجسيمات.</li>
+            <li>اتباع تعليمات الجهة المختصة للتنظيف والتخلص الآمن.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>عند التخلص من بطاريات أو أجهزة قديمة</summary>
+          <ul>
+            <li>جمعها في كيس أو علبة منفصلة.</li>
+            <li>عدم رميها في النفايات العامة.</li>
+            <li>تسليمها لنقاط جمع المخلفات الإلكترونية أو الخطرة عند توفرها.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>عند شراء منتج جديد</summary>
+          <ul>
+            <li>اختيار المنتجات الموثوقة والمطابقة للاشتراطات.</li>
+            <li>تجنب المنتجات مجهولة المصدر.</li>
+            <li>قراءة التعليمات والتحذيرات على العبوة.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="section fade">
+      <h2 class="section-title"><span class="icon-circle">💡</span> رسائل قصيرة للأهل</h2>
+      <div class="facts-grid">
+        <div class="fact-box"><h3>لا نحتاج للخوف</h3><p>نحتاج إلى وعي وتصرف صحيح عند التعامل مع المصادر المحتملة.</p></div>
+        <div class="fact-box"><h3>الوقاية تبدأ من المنزل</h3><p>فرز البطاريات والأجهزة القديمة خطوة بسيطة لكنها مهمة.</p></div>
+        <div class="fact-box"><h3>الغذاء الآمن مسؤولية</h3><p>اتباع الإرشادات الصحية يساعد على تقليل التعرض غير الضروري.</p></div>
+        <div class="fact-box"><h3>نشر المعلومة يحمي المجتمع</h3><p>كل أم وكل طالبة يمكن أن تكون صوتًا واعيًا يحمي البيئة.</p></div>
+      </div>
+    </section>
+
+    <section class="section fade" id="quiz">
+      <h2 class="section-title"><span class="icon-circle">✅</span> اختبار سريع</h2>
+      <div class="quiz-card">
+        <h3>أي تصرف هو الأكثر أمانًا؟</h3>
+        <p>عند وجود بطاريات قديمة في المنزل، ماذا نفعل؟</p>
+        <div class="quiz-options">
+          <button onclick="answerQuiz(false)">نرميها مع النفايات المنزلية</button>
+          <button onclick="answerQuiz(true)">نجمعها ونسلمها لمكان مخصص</button>
+          <button onclick="answerQuiz(false)">نتركها مكشوفة في الدرج</button>
+        </div>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+    </section>
+
+    <footer class="footer fade">
+      <h2>معًا نحو بيئة آمنة</h2>
+      <p>خالية من الزئبق</p>
+    </footer>
+
+    <section class="credits fade" aria-label="تحيات فريق العمل">
+      <div class="credits-title">مع تحيات</div>
+      <div class="credit-name-main">المعلمة حفصة طيبي</div>
+      <div class="credit-role">منسقة الفيزياء: موزه العمادي</div>
+      <div class="credit-divider"></div>
+      <div class="credits-title">إعداد الطالبتين</div>
+      <div class="students">
+        <div class="student-chip">سلمى فراس</div>
+        <div class="student-chip">مها المناعي</div>
+      </div>
+    </section>
+  </main>
+
+  <button class="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="العودة إلى الأعلى">↑</button>
+
+  <script>
+    const items = document.querySelectorAll('.fade');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    items.forEach(item => observer.observe(item));
+
+    function answerQuiz(isCorrect) {
+      const result = document.getElementById('quizResult');
+      if (isCorrect) {
+        result.textContent = 'إجابة صحيحة 🌿 التصرف الآمن يحمي الأسرة والبيئة.';
+      } else {
+        result.textContent = 'حاولي مرة أخرى 💡 البطاريات القديمة تحتاج إلى التخلص الآمن.';
+      }
+    }
+  </script>
+</body>
+</html>
